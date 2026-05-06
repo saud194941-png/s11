@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استخدم دواءك بوعي</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Noto Kufi Arabic', sans-serif; }
+    html, body { height: 100%; margin: 0; }
+    body { background: linear-gradient(135deg, #0a1428 0%, #15212f 50%, #1a3a52 100%); color: #e0f2fe; overflow-y: auto; }
+    .glass-effect { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(0, 212, 255, 0.2); }
+    .neon-glow { box-shadow: 0 0 30px rgba(0, 212, 255, 0.4), 0 0 60px rgba(0, 153, 255, 0.2), inset 0 0 20px rgba(0, 212, 255, 0.1); }
+    .hover-lift { transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .hover-lift:hover { transform: translateY(-15px); }
+    .card-hover { transition: all 0.4s ease; }
+    .card-hover:hover { transform: translateY(-12px); box-shadow: 0 20px 60px rgba(0, 212, 255, 0.25); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); } 50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); } }
+    .fade-in { animation: fadeIn 0.6s ease-out; }
+    .gradient-text { background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-card { background: rgba(0, 212, 255, 0.1); border: 2px solid rgba(0, 212, 255, 0.2); transition: all 0.3s; }
+    .stat-card:hover { background: rgba(0, 212, 255, 0.15); border-color: #00d4ff; box-shadow: 0 0 25px rgba(0, 212, 255, 0.3); }
+    .nav-btn { border: 2px solid rgba(0, 212, 255, 0.2); background: rgba(255, 255, 255, 0.03); color: #e0f2fe; transition: all 0.3s; }
+    .nav-btn:hover { background: rgba(0, 212, 255, 0.15); border-color: #00d4ff; }
+    .nav-btn.active { background: rgba(0, 212, 255, 0.25); border-color: #00d4ff; }
+    .feature-card { border: 2px solid rgba(0, 212, 255, 0.2); background: rgba(0, 212, 255, 0.05); transition: all 0.3s; }
+    .feature-card:hover { border-color: #00d4ff; background: rgba(0, 212, 255, 0.12); box-shadow: 0 0 25px rgba(0, 212, 255, 0.2); }
+    .search-bar { background: rgba(0, 212, 255, 0.08); border: 2px solid rgba(0, 212, 255, 0.2); color: #e0f2fe; }
+    .search-bar:focus { background: rgba(0, 212, 255, 0.15); border-color: #00d4ff; outline: none; box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); }
+    .search-bar::placeholder { color: rgba(224, 242, 254, 0.5); }
+    .modal-overlay { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); }
+    .quiz-option { background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(0, 212, 255, 0.2); color: #e0f2fe; transition: all 0.3s; cursor: pointer; }
+    .quiz-option:hover { background: rgba(0, 212, 255, 0.15); border-color: #00d4ff; }
+    .quiz-option.correct { background: rgba(16, 185, 129, 0.3); border-color: #10b981; color: #86efac; }
+    .quiz-option.wrong { background: rgba(239, 68, 68, 0.3); border-color: #ef4444; color: #fca5a5; }
+    h1, h2, h3, h4, h5, h6 { color: #00d4ff; }
+    .info-box { background: rgba(0, 212, 255, 0.08); border-right: 5px solid #00d4ff; color: #e0f2fe; }
+    .separator { height: 2px; background: linear-gradient(90deg, transparent, #00d4ff, transparent); }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app" class="w-full h-full">
+   <div id="top-banner" class="bg-gradient-to-r from-red-900/30 to-red-800/20 text-white text-center py-2 px-4 text-sm font-semibold sticky top-0 z-50 border-b border-red-700/30">
+    <div class="flex items-center justify-center gap-2">
+     <i data-lucide="alert-circle" class="w-5 h-5"></i> <span>⚠️ المعلومات توعوية ولا تغني عن استشارة الطبيب</span>
+    </div>
+   </div>
+   <header class="glass-effect border-b border-cyan-500/20 py-12 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+     <div class="flex justify-center mb-8">
+      <div class="w-24 h-24 glass-effect rounded-full flex items-center justify-center neon-glow" style="animation: float 3s ease-in-out infinite;"><i data-lucide="heart-pulse" class="w-12 h-12 text-cyan-400"></i>
+      </div>
+     </div>
+     <h1 id="site-title" class="text-5xl md:text-6xl font-extrabold mb-4 gradient-text">استخدم دواءك بوعي</h1>
+     <p id="site-subtitle" class="text-lg opacity-90 mb-10">صحتك أمانة، استخدم دواءك بوعي ومسؤولية</p>
+     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-10">
+      <div class="stat-card rounded-2xl p-5 hover-lift">
+       <div class="text-3xl font-bold gradient-text">
+        12+
+       </div>
+       <div class="text-sm opacity-80">
+        تصنيفات
+       </div>
+      </div>
+      <div class="stat-card rounded-2xl p-5 hover-lift">
+       <div class="text-3xl font-bold gradient-text">
+        80+
+       </div>
+       <div class="text-sm opacity-80">
+        معلومة
+       </div>
+      </div>
+      <div class="stat-card rounded-2xl p-5 hover-lift">
+       <div class="text-3xl font-bold gradient-text">
+        100%
+       </div>
+       <div class="text-sm opacity-80">
+        آمن
+       </div>
+      </div>
+     </div>
+     <div class="max-w-md mx-auto relative">
+      <input id="search-input" type="text" placeholder="ابحث عن تصنيف..." class="search-bar w-full py-3 px-4 pr-12 rounded-2xl transition" oninput="filterCategories(this.value)"> <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-cyan-400"></i>
+     </div>
+    </div>
+   </header>
+   <nav class="glass-effect border-b border-cyan-500/20 sticky top-10 z-40 py-3 px-4">
+    <div class="max-w-5xl mx-auto flex gap-2 overflow-x-auto flex-nowrap"><button onclick="showSection('categories')" class="nav-btn ripple whitespace-nowrap px-5 py-2 rounded-lg font-semibold transition active"><i data-lucide="layers" class="inline w-4 h-4 ml-1"></i>التصنيفات</button> <button onclick="showSection('awareness')" class="nav-btn ripple whitespace-nowrap px-5 py-2 rounded-lg font-semibold transition"><i data-lucide="book-open" class="inline w-4 h-4 ml-1"></i>التوعية</button> <button onclick="showSection('features')" class="nav-btn ripple whitespace-nowrap px-5 py-2 rounded-lg font-semibold transition"><i data-lucide="star" class="inline w-4 h-4 ml-1"></i>المميزات</button> <button onclick="showSection('quiz')" class="nav-btn ripple whitespace-nowrap px-5 py-2 rounded-lg font-semibold transition"><i data-lucide="brain" class="inline w-4 h-4 ml-1"></i>اختبار</button> <button onclick="showSection('emergency')" class="nav-btn ripple whitespace-nowrap px-5 py-2 rounded-lg font-semibold transition"><i data-lucide="alert-triangle" class="inline w-4 h-4 ml-1"></i>الطوارئ</button> <button onclick="showSection('faq')" class="nav-btn ripple whitespace-nowrap px-5 py-2 rounded-lg font-semibold transition"><i data-lucide="help-circle" class="inline w-4 h-4 ml-1"></i>أسئلة</button>
+    </div>
+   </nav>
+   <main class="max-w-5xl mx-auto px-4 py-10">
+    <section id="section-categories" class="fade-in">
+     <h2 class="text-3xl font-bold gradient-text mb-8 flex items-center gap-3"><i data-lucide="layers" class="w-7 h-7"></i>تصنيفات الأدوية</h2>
+     <div class="flex gap-2 mb-8 flex-wrap"><button onclick="filterByType('all')" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cyan-500/30 text-cyan-300 border border-cyan-500/50">الكل</button> <button onclick="filterByType('pain')" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold nav-btn">تسكين</button> <button onclick="filterByType('chronic')" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold nav-btn">مزمن</button> <button onclick="filterByType('children')" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold nav-btn">أطفال</button> <button onclick="filterByType('infection')" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold nav-btn">عدوى</button>
+     </div>
+     <div id="categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+    <section id="section-features" class="fade-in hidden">
+     <h2 class="text-3xl font-bold gradient-text mb-8 flex items-center gap-3"><i data-lucide="star" class="w-7 h-7"></i>مميزات الموقع</h2>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      <div class="feature-card rounded-2xl p-6 fade-in hover-lift">
+       <div class="flex items-center gap-3 mb-3">
+        <i data-lucide="database" class="w-7 h-7 text-cyan-400"></i>
+        <h3 class="font-bold text-lg">12 تصنيفاً</h3>
+       </div>
+       <p class="text-sm opacity-80">تغطية شاملة لجميع أنواع الأدوية الشائعة</p>
+      </div>
+      <div class="feature-card rounded-2xl p-6 fade-in hover-lift" style="animation-delay: 0.1s;">
+       <div class="flex items-center gap-3 mb-3">
+        <i data-lucide="message-square" class="w-7 h-7 text-cyan-400"></i>
+        <h3 class="font-bold text-lg">80+ معلومة</h3>
+       </div>
+       <p class="text-sm opacity-80">محتوى معتمد وشامل من مصادر موثوقة</p>
+      </div>
+      <div class="feature-card rounded-2xl p-6 fade-in hover-lift" style="animation-delay: 0.2s;">
+       <div class="flex items-center gap-3 mb-3">
+        <i data-lucide="shield-check" class="w-7 h-7 text-green-400"></i>
+        <h3 class="font-bold text-lg">100% آمن</h3>
+       </div>
+       <p class="text-sm opacity-80">معلومات موثوقة وخالية من الأخطار</p>
+      </div>
+      <div class="feature-card rounded-2xl p-6 fade-in hover-lift" style="animation-delay: 0.3s;">
+       <div class="flex items-center gap-3 mb-3">
+        <i data-lucide="brain" class="w-7 h-7 text-purple-400"></i>
+        <h3 class="font-bold text-lg">اختبارات</h3>
+       </div>
+       <p class="text-sm opacity-80">اختبر وطور معرفتك الدوائية</p>
+      </div>
+      <div class="feature-card rounded-2xl p-6 fade-in hover-lift" style="animation-delay: 0.4s;">
+       <div class="flex items-center gap-3 mb-3">
+        <i data-lucide="alert-triangle" class="w-7 h-7 text-red-400"></i>
+        <h3 class="font-bold text-lg">الطوارئ</h3>
+       </div>
+       <p class="text-sm opacity-80">إرشادات سريعة وأرقام طوارئ</p>
+      </div>
+      <div class="feature-card rounded-2xl p-6 fade-in hover-lift" style="animation-delay: 0.5s;">
+       <div class="flex items-center gap-3 mb-3">
+        <i data-lucide="help-circle" class="w-7 h-7 text-blue-400"></i>
+        <h3 class="font-bold text-lg">أسئلة شائعة</h3>
+       </div>
+       <p class="text-sm opacity-80">إجابات على أكثر الأسئلة المطروحة</p>
+      </div>
+     </div>
+    </section>
+    <section id="section-awareness" class="fade-in hidden">
+     <h2 class="text-3xl font-bold gradient-text mb-8 flex items-center gap-3"><i data-lucide="book-open" class="w-7 h-7"></i>التوعية العامة</h2>
+     <div id="awareness-articles" class="space-y-4 mb-10"></div>
+    </section>
+    <section id="section-quiz" class="fade-in hidden">
+     <h2 class="text-3xl font-bold gradient-text mb-8 flex items-center gap-3"><i data-lucide="brain" class="w-7 h-7"></i>اختبر معلوماتك</h2>
+     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="stat-card rounded-2xl p-5 text-center">
+       <div class="text-4xl font-bold gradient-text" id="quiz-score">
+        0
+       </div>
+       <div class="text-sm opacity-80">
+        النقاط
+       </div>
+      </div>
+      <div class="stat-card rounded-2xl p-5 text-center">
+       <div class="text-4xl font-bold gradient-text" id="quiz-progress">
+        0/5
+       </div>
+       <div class="text-sm opacity-80">
+        التقدم
+       </div>
+      </div>
+      <div class="stat-card rounded-2xl p-5 text-center">
+       <div id="quiz-status" class="text-lg font-bold gradient-text">
+        جاهز
+       </div>
+       <div class="text-sm opacity-80">
+        الحالة
+       </div>
+      </div>
+     </div>
+     <div id="quiz-container" class="glass-effect rounded-2xl p-8 border border-cyan-500/20">
+      <div id="quiz-intro" class="text-center">
+       <h3 class="text-2xl font-bold gradient-text mb-6">🧠 ابدأ اختبارك الآن!</h3>
+       <p class="text-sm opacity-80 mb-6">اختبر معلوماتك عن الأدوية الآمنة والصحيحة. هناك 12 سؤال شامل يغطي أهم المعلومات.</p><button onclick="quizIndex=0;quizScore=0;renderQuiz()" class="bg-cyan-500/30 border border-cyan-500/50 text-cyan-300 px-8 py-3 rounded-xl hover:bg-cyan-500/50 transition font-bold">ابدأ الاختبار</button>
+      </div>
+     </div>
+    </section>
+    <section id="section-emergency" class="fade-in hidden">
+     <h2 class="text-3xl font-bold text-red-400 mb-8 flex items-center gap-3"><i data-lucide="alert-triangle" class="w-7 h-7"></i>الطوارئ</h2>
+     <div class="glass-effect border border-red-500/30 rounded-2xl p-8">
+      <h3 class="text-2xl font-bold text-red-400 mb-6">ماذا تفعل عند الجرعة الزائدة؟</h3>
+      <ol class="list-decimal list-inside space-y-3 text-sm opacity-90 mb-8">
+       <li>اتصل فوراً بالطوارئ (911 أو 937)</li>
+       <li>لا تحاول إجبار المصاب على التقيؤ</li>
+       <li>أبقِ المصاب واعياً وفي وضع مريح</li>
+       <li>احتفظ بعبوة الدواء لتقديمها للطبيب</li>
+       <li>راقب التنفس ونبض القلب</li>
+      </ol>
+      <h4 class="font-bold text-cyan-400 mb-4">أرقام الطوارئ في السعودية</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+       <div class="glass-effect rounded-xl p-4 text-center border border-cyan-500/20">
+        <div class="text-2xl font-bold text-red-400">
+         911
+        </div>
+        <div class="text-xs opacity-80">
+         الطوارئ الموحد
+        </div>
+       </div>
+       <div class="glass-effect rounded-xl p-4 text-center border border-cyan-500/20">
+        <div class="text-2xl font-bold text-red-400">
+         937
+        </div>
+        <div class="text-xs opacity-80">
+         الهلال الاحمر
+        </div>
+       </div>
+       <div class="glass-effect rounded-xl p-4 text-center border border-cyan-500/20">
+        <div class="text-2xl font-bold text-red-400">
+         01018484384
+        </div>
+        <div class="text-xs opacity-80">
+         مركز السموم
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="section-faq" class="fade-in hidden">
+     <h2 class="text-3xl font-bold gradient-text mb-8 flex items-center gap-3"><i data-lucide="help-circle" class="w-7 h-7"></i>أسئلة شائعة</h2>
+     <div id="faq-container" class="space-y-3"></div>
+    </section>
+   </main>
+   <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay p-4" onclick="if(event.target===this)closeModal()">
+    <div class="glass-effect rounded-2xl max-w-lg w-full max-h-[80%] overflow-y-auto p-8 border border-cyan-500/20 fade-in relative"><button onclick="closeModal()" class="absolute top-4 left-4 w-8 h-8 flex items-center justify-center rounded-full bg-red-500/30 hover:bg-red-500/50"><i data-lucide="x" class="w-5 h-5"></i></button>
+     <div id="modal-content"></div>
+    </div>
+   </div>
+   <footer class="glass-effect border-t border-cyan-500/20 text-white py-10 px-4 mt-16">
+    <div class="max-w-5xl mx-auto text-center">
+     <div class="flex justify-center mb-4">
+      <div class="w-12 h-12 glass-effect rounded-full flex items-center justify-center"><i data-lucide="shield-check" class="w-6 h-6 text-cyan-400"></i>
+      </div>
+     </div>
+     <p id="footer-text" class="text-sm opacity-80">جميع الحقوق محفوظة © فريق إبداع الصحة - سفراء الصحة</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+const categories = [
+  { id: 'painkillers', name: 'أدوية مسكنة', icon: 'pill', type: 'pain', definition: 'أدوية تعمل على تخفيف الألم بأنواعه المختلفة.', usage: 'تُستخدم عند الشعور بالألم الخفيف إلى المتوسط.', mistakes: ['تناول أكثر من نوع مسكن في وقت واحد', 'تجاوز الجرعة المحددة', 'الاستخدام المستمر لأكثر من 3 أيام', 'عدم أخذها مع الطعام'], warnings: ['قد تسبب مشاكل في المعدة والكلى', 'بعضها غير مناسب لمرضى الضغط', 'قد تسبب حساسية لدى البعض'], tips: ['اقرأ النشرة قبل الاستخدام', 'لا تتجاوز الجرعة', 'استشر الطبيب إذا استمر الألم', 'تجنب القيادة بعد بعض الأنواع'] },
+  { id: 'psychiatric', name: 'أدوية نفسية', icon: 'brain', type: 'chronic', definition: 'أدوية تؤثر على كيمياء الدماغ لعلاج الاضطرابات النفسية.', usage: 'تُوصف للقلق والاكتئاب واضطرابات النوم.', mistakes: ['إيقافها فجأة دون تدريج', 'مشاركتها مع آخرين', 'تعديل الجرعة ذاتياً', 'تناولها بدون إشراف طبي'], warnings: ['تحتاج إشراف طبي دائم', 'قد تسبب أعراض انسحابية', 'قد تؤثر على التركيز والذاكرة'], tips: ['التزم بالجرعة والموعد', 'لا تتوقف دون إشراف طبيب', 'أبلغ طبيبك بأي أعراض', 'احفظ السجل الطبي'] },
+  { id: 'antibiotics', name: 'مضادات حيوية', icon: 'shield', type: 'infection', definition: 'أدوية تقاوم البكتيريا المسببة للعدوى.', usage: 'تُستخدم لعلاج الالتهابات البكتيرية فقط بوصفة.', mistakes: ['استخدامها لعلاج نزلات البرد', 'عدم إكمال الكورس', 'استخدامها بدون وصفة', 'مشاركتها مع الآخرين'], warnings: ['تسبب مقاومة البكتيريا عند الإفراط', 'تقضي على البكتيريا النافعة', 'قد تسبب حساسية خطيرة'], tips: ['أكمل الكورس كاملاً', 'لا تستخدمها دون وصفة', 'لا تشاركها', 'خذ بروبيوتيك بعد الكورس'] },
+  { id: 'allergy', name: 'أدوية الحساسية', icon: 'flower-2', type: 'pain', definition: 'أدوية مضادة للهيستامين تخفف أعراض الحساسية.', usage: 'تُستخدم عند التعرض لمسببات الحساسية.', mistakes: ['القيادة بعد الاستخدام', 'تجاوز الجرعة', 'استخدام نفس النوع بدون تنويع'], warnings: ['بعضها يسبب نعاساً شديداً', 'قد تتفاعل مع أدوية أخرى', 'قد تسبب جفاف الفم'], tips: ['اختر الأنواع غير المسببة للنعاس نهاراً', 'استشر الصيدلي', 'تجنب مسببات الحساسية'] },
+  { id: 'chronic', name: 'أمراض مزمنة', icon: 'activity', type: 'chronic', definition: 'أدوية تُستخدم بشكل يومي للسيطرة على الأمراض المزمنة.', usage: 'تؤخذ يومياً بانتظام للحفاظ على مستويات صحية.', mistakes: ['التوقف عند الشعور بالتحسن', 'نسيان الجرعات', 'تغيير الجرعة بدون استشارة', 'عدم متابعة الطبيب'], warnings: ['التوقف المفاجئ قد يسبب مضاعفات', 'تحتاج متابعة دورية', 'قد تسبب آثار جانبية طويلة الأمد'], tips: ['استخدم منبهاً يومياً', 'احتفظ بسجل', 'لا تغيّر الجرعة', 'زيارة دورية للطبيب'] },
+  { id: 'children', name: 'أدوية الأطفال', icon: 'baby', type: 'children', definition: 'أدوية مخصصة أو معدّلة الجرعة للأطفال.', usage: 'تُستخدم لعلاج أمراض الأطفال بجرعات مناسبة.', mistakes: ['إعطاء جرعة البالغين', 'استخدام ملعقة الطعام', 'إعطاء أدوية منتهية', 'إعطاء أدوية البالغين'], warnings: ['الجرعات تختلف حسب الوزن والعمر', 'بعضها ممنوعة تحت أعمار معينة', 'احذر من الاختناق'], tips: ['استخدم المكيال المرفق', 'تأكد من الصلاحية', 'استشر الطبيب', 'احفظها بعيداً عن الأطفال'] },
+  { id: 'digestive', name: 'أدوية الجهاز الهضمي', icon: 'utensils', type: 'pain', definition: 'أدوية تعالج مشاكل المعدة والأمعاء والقولون.', usage: 'تُستخدم لعلاج الحموضة والإسهال والإمساك والالتهابات.', mistakes: ['الإفراط في استخدام أدوية الإمساك', 'تناول مضادات الحموضة مع أدوية أخرى', 'عدم اتباع نظام غذائي'], warnings: ['بعضها قد يزيد من الحالة سوءاً', 'قد تتفاعل مع الأدوية الأخرى', 'الإفراط قد يسبب مضاعفات'], tips: ['اتبع نظام غذائي صحي', 'اشرب الماء بكثرة', 'تجنب الأطعمة الدهنية', 'استشر الطبيب للمشاكل المزمنة'] },
+  { id: 'cardiovascular', name: 'أدوية القلب والأوعية', icon: 'heart', type: 'chronic', definition: 'أدوية لعلاج ارتفاع ضغط الدم وأمراض القلب.', usage: 'تُستخدم يومياً بانتظام للسيطرة على ضغط الدم.', mistakes: ['التوقف المفاجئ', 'عدم قياس ضغط الدم', 'تخطي الجرعات', 'تناول الملح الزائد'], warnings: ['قد تسبب دوخة وإرهاق', 'تحتاج متابعة دورية', 'قد تتفاعل مع أدوية أخرى'], tips: ['قس ضغطك بانتظام', 'التزم بالنظام الغذائي قليل الملح', 'مارس الرياضة', 'لا تتوقف بدون استشارة'] },
+  { id: 'respiratory', name: 'أدوية الجهاز التنفسي', icon: 'wind', type: 'infection', definition: 'أدوية لعلاج السعال والربو والحساسية التنفسية.', usage: 'تُستخدم عند السعال والإنفلونزا والربو.', mistakes: ['استنشاق البخاخ بشكل خاطئ', 'عدم تنظيف البخاخ', 'إيقاف أدوية الربو الوقائية'], warnings: ['قد تسبب آثار جانبية في الحلق', 'لا تستخدم بدون وصفة للربو', 'قد تسبب أرق'], tips: ['تعلم طريقة الاستنشاق الصحيحة', 'نظف البخاخ بانتظام', 'استخدم المباعد إن أمكن', 'تجنب المحفزات'] },
+  { id: 'hormonal', name: 'أدوية هرمونية', icon: 'zap', type: 'chronic', definition: 'أدوية تنظم الهرمونات في الجسم.', usage: 'تُستخدم لعلاج اختلالات الهرمونات والدورة الشهرية.', mistakes: ['عدم الالتزام بالمواعيد', 'الخلط بين أنواع موانع الحمل', 'نسيان الجرعات'], warnings: ['تحتاج وصفة طبية', 'قد تسبب تغييرات في الوزن', 'قد تؤثر على المزاج'], tips: ['الالتزام بالموعد تماماً', 'احفظيها بطريقة آمنة', 'أخبري طبيبك عن أي أعراض', 'تجنبي التدخين'] },
+  { id: 'vaccines', name: 'اللقاحات', icon: 'shield-alert', type: 'children', definition: 'حقن أو محاليل لتحصين الجسم ضد الأمراض.', usage: 'تُعطى حسب جدول التطعيمات الموصى به.', mistakes: ['نسيان جرعات التعزيز', 'عدم الالتزام بالجدول', 'إعطاء لقاحات منتهية'], warnings: ['قد تسبب ألم في مكان الحقن', 'بعض الأشخاص قد يشعرون بحمى خفيفة', 'احذر من الحساسية الشديدة'], tips: ['اتبع جدول التطعيمات', 'احتفظ بسجل التطعيمات', 'أبلغ الطبيب عن الحساسية', 'لا تقلق من الأعراض الجانبية البسيطة'] },
+  { id: 'skin', name: 'أدوية الجلد', icon: 'droplets', type: 'pain', definition: 'أدوية وكريمات لعلاج مشاكل الجلد والفطريات.', usage: 'تُستخدم للالتهابات الجلدية والفطريات والحساسية.', mistakes: ['الإفراط في الاستخدام', 'استخدام أدوية الآخرين', 'عدم تنظيف المنطقة قبل الاستخدام'], warnings: ['قد تسبب جفاف أو احمرار', 'بعضها قد يزيد التحسس', 'احذر من الاستخدام المدى الطويل'], tips: ['نظف المنطقة جيداً', 'لا تشارك الأدوية', 'اتبع التعليمات بدقة', 'استشر الطبيب للمشاكل المزمنة'] }
+];
+
+const articles = [
+  { title: 'مخاطر الاستخدام العشوائي', icon: 'alert-circle', content: 'تناول الأدوية بدون وصفة قد يؤدي لأضرار جسيمة تشمل تلف الكبد والكلى ومقاومة المضادات الحيوية والحساسية المفرطة. استخدام الأدوية بشكل عشوائي يزيد من المضاعفات الصحية.' },
+  { title: 'لا تشارك دواءك', icon: 'users', content: 'كل شخص يختلف في حالته الصحية وأدويته الحالية وحساسيته. دواء مفيد لك قد يكون خطيراً على غيرك أو يسبب تفاعلات خطيرة. أدويتك شخصية لك فقط.' },
+  { title: 'خطورة إيقاف الدواء', icon: 'x-circle', content: 'إيقاف بعض الأدوية فجأة قد يسبب أعراضاً انسحابية خطيرة أو عودة المرض بشكل أسوأ. دائماً استشر الطبيب قبل التوقف. خاصة أدوية القلب والضغط والنفسية.' },
+  { title: 'التفاعلات الدوائية', icon: 'zap', content: 'بعض الأدوية قد لا تعمل معاً أو تسبب آثار جانبية خطيرة. أخبر طبيبك عن جميع الأدوية والمكملات التي تتناولها. قد تشمل الأعشاب والفيتامينات.' },
+  { title: 'تخزين آمن للأدوية', icon: 'lock', content: 'احفظ الأدوية في مكان بارد وجاف بعيداً عن الشمس والرطوبة. بعيداً عن متناول الأطفال. فحص الصلاحية بانتظام. تجنب الحمام والمطبخ الرطب.' },
+  { title: 'الآثار الجانبية الخطيرة', icon: 'alert-triangle', content: 'بعض الآثار الجانبية تحتاج طوارئ فوراً مثل صعوبة التنفس، تورم الوجه، نبضات سريعة. اتصل بالطوارئ فوراً في هذه الحالات. لا تنتظر.' },
+  { title: 'أهمية قراءة النشرة', icon: 'book', content: 'النشرة تحتوي على معلومات حيوية: الجرعة الصحيحة، الآثار الجانبية، موانع الاستخدام، التفاعلات. اقرأها دائماً قبل تناول أي دواء جديد.' },
+  { title: 'الغذاء والأدوية', icon: 'utensils', content: 'بعض الأدوية تؤخذ مع الطعام والبعض على معدة فارغة. بعض الأطعمة قد تقلل من فعالية الدواء. اتبع التعليمات بدقة.' },
+  { title: 'المكملات والأعشاب', icon: 'leaf', content: 'المكملات والأعشاب ليست بدائل للأدوية. قد تتفاعل مع الأدوية الأخرى. أخبر الطبيب عن أي مكملات تتناولها قبل وصف دواء.' },
+  { title: 'الأدوية أثناء الحمل', icon: 'heart', content: 'معظم الأدوية قد تؤثر على الجنين. إذا كنتِ حاملاً، أخبري الطبيب قبل تناول أي دواء. بعضها آمن وبعضها خطير جداً.' },
+  { title: 'الأدوية والكحول', icon: 'wine-off', content: 'الكحول يتفاعل مع معظم الأدوية ويزيد الآثار الجانبية. قد يسبب نزيف داخلي، دوخة خطيرة، أو فشل كبدي. تجنب الكحول أثناء الأدوية.' },
+  { title: 'استخدام الأطفال والكبار', icon: 'users-2', content: 'الجرعات تختلف حسب العمر والوزن والحالة الصحية. لا تعط الطفل جرعة البالغين. استشر الطبيب دائماً للأطفال والكبار في السن.' }
+];
+
+const quizQuestions = [
+  { q: 'ما التصرف عند نسيان جرعة؟', options: ['مضاعفة الجرعة التالية', 'تناولها عند التذكر إن لم يقترب موعد الجرعة التالية', 'إيقاف الدواء'], correct: 1 },
+  { q: 'المضادات الحيوية تعالج:', options: ['الفيروسات', 'البكتيريا فقط', 'جميع الأمراض'], correct: 1 },
+  { q: 'هل يجوز مشاركة دوائك؟', options: ['نعم إذا كانت الأعراض مشابهة', 'لا، لكل شخص حالته المختلفة', 'نعم من نفس العائلة'], correct: 1 },
+  { q: 'عند تحسنك أثناء كورس المضاد:', options: ['أوقف الدواء', 'أكمل الكورس كاملاً', 'أقلل الجرعة'], correct: 1 },
+  { q: 'أفضل طريقة لجرعة الأطفال:', options: ['حسب العمر والوزن بتوجيه الطبيب', 'نصف جرعة البالغين', 'حسب شدة المرض'], correct: 0 },
+  { q: 'هل يمكن إيقاف دواء القلب فجأة؟', options: ['نعم بدون مشاكل', 'لا، قد تسبب مضاعفات خطيرة', 'نعم إذا شعرت بتحسن'], correct: 1 },
+  { q: 'ما أفضل وقت لتناول الأدوية المزمنة؟', options: ['عند التذكر', 'بنفس الوقت يومياً', 'قبل النوم مباشرة'], correct: 1 },
+  { q: 'الآثار الجانبية الخطيرة تحتاج:', options: ['انتظار', 'استشارة طبيب عاجل', 'طوارئ فوراً في الحالات الشديدة'], correct: 2 },
+  { q: 'أين تحفظ الأدوية؟', options: ['الحمام', 'مكان بارد وجاف بعيداً عن الشمس', 'الثلاجة'], correct: 1 },
+  { q: 'متى تتوقف عن استخدام الدواء؟', options: ['عند الشعور بتحسن', 'حسب تعليمات الطبيب فقط', 'متى شعرت أنك بخير'], correct: 1 },
+  { q: 'هل الكحول يتفاعل مع الأدوية؟', options: ['لا تأثير', 'نعم يزيد الآثار الجانبية', 'فقط مع أنواع معينة'], correct: 1 },
+  { q: 'كم مرة تفحص تاريخ انتهاء الدواء؟', options: ['مرة سنوياً', 'قبل كل استخدام', 'عند الشراء فقط'], correct: 1 }
+];
+
+const faqs = [
+  { q: 'هل يمكن تناول الدواء مع الحليب؟', a: 'يعتمد على نوع الدواء. بعض الأدوية تتأثر بالحليب خاصة المضادات الحيوية. اقرأ النشرة أو استشر الصيدلي. الحليب قد يقلل من امتصاص الدواء.' },
+  { q: 'الفرق بين الأصلي والبديل؟', a: 'البديل يحتوي نفس المادة الفعالة بنفس التركيز والفعالية. كلاهما آمن ومعتمد من وزارة الصحة. قد يختلف السعر والشكل فقط.' },
+  { q: 'هل تاريخ الصلاحية مهم؟', a: 'نعم جداً. الدواء المنتهي قد يفقد فعاليته أو يتحول لمادة ضارة. لا تستخدم دواء منتهي الصلاحية. قد يسبب مضاعفات صحية.' },
+  { q: 'كيف أخزن الأدوية؟', a: 'في مكان بارد وجاف بعيداً عن الشمس والرطوبة وبعيداً عن الأطفال والحيوانات الأليفة. تجنب الحمام والمطبخ. درجة الحرارة المثالية 15-25 درجة.' },
+  { q: 'هل يمكن تناول أكثر من دواء معاً؟', a: 'بعض الأدوية تتفاعل مع بعضها. أخبر الطبيب بجميع الأدوية التي تتناولها وجميع الأمراض لديك. الصيدلي يمكنه فحص التفاعلات.' },
+  { q: 'ماذا أفعل لو تناولت جرعة زائدة؟', a: 'اتصل بالطوارئ (911 أو 937) فوراً. لا تحاول إجبار المصاب على التقيؤ. احتفظ بعبوة الدواء. قدم المعلومات كاملة للطبيب.' },
+  { q: 'كم مدة أخذ المضاد الحيوي؟', a: 'عادة من 5 إلى 7 أيام. أكمل الكورس كاملاً حتى لو تحسنت قبل انتهاء المدة. التوقف المبكر قد يسبب عودة العدوى أقوى.' },
+  { q: 'هل تؤثر الأدوية على الحمل؟', a: 'نعم، بعض الأدوية قد تؤثر على الجنين. أخبري طبيبك إذا كنتِ حاملاً أو تخططين للحمل. فئة الأمان تحدد مدى آمان الدواء.' },
+  { q: 'ما الآثار الجانبية الطبيعية؟', a: 'الغثيان والدوخة والصداع قد تكون طبيعية. لكن إذا استمرت أو ازدادت، استشيري الطبيب. معظمها تختفي بعد أيام من الاستخدام.' },
+  { q: 'هل أحتاج وصفة طبية لكل دواء؟', a: 'لا، بعض الأدوية لا تحتاج وصفة (مثل المسكنات العادية). لكن استشر الصيدلي دائماً. الأدوية الموصوفة تحتاج وصفة إلزامية.' },
+  { q: 'ماذا أفعل عند نسيان موعد الدواء؟', a: 'تناوله عند التذكر إن لم يقترب موعد الجرعة التالية. لا تضاعف الجرعة أبداً. إذا تكرر النسيان، استخدم منبهاً.' },
+  { q: 'هل الأدوية تسبب الإدمان؟', a: 'بعض الأدوية قد تسبب اعتماد جسدي مثل بعض مسكنات الألم. لكن باتباع الجرعات الموصوفة، الخطر قليل. استشر الطبيب دائماً.' },
+  { q: 'كيف أتخلص من الأدوية القديمة؟', a: 'لا تلقيها في المرحاض أو القمامة. اسأل الصيدليات عن برامج الاستعادة. بعضها يستقبل الأدوية القديمة بدون رسوم.' },
+  { q: 'هل الأدوية تؤثر على الجنس؟', a: 'نعم، بعض الأدوية قد تؤثر على الأداء الجنسي. مثل بعض أدوية القلب والضغط والنفسية. أخبر طبيبك إذا لاحظت تأثيراً.' },
+  { q: 'ما الفرق بين الدواء والمكمل؟', a: 'الدواء له تأثير علاجي محدد ومراقب. المكمل يعزز الصحة العامة. الدواء يحتاج وصفة غالباً. المكملات قد تتفاعل مع الأدوية.' }
+];
+
+let currentFilter = 'all', currentSearch = '', quizIndex = 0, quizScore = 0;
+
+function renderCategories() {
+  const grid = document.getElementById('categories-grid');
+  const filtered = categories.filter(c => (currentFilter === 'all' || c.type === currentFilter) && c.name.includes(currentSearch));
+  grid.innerHTML = filtered.map((c, i) => `
+    <div class="feature-card rounded-2xl p-6 cursor-pointer card-hover hover-lift" onclick="openCategory('${c.id}')" style="animation: slideIn 0.5s ease-out ${i * 0.1}s both;">
+      <div class="flex items-center gap-3 mb-4"><i data-lucide="${c.icon}" class="w-7 h-7 text-cyan-400"></i><h3 class="font-bold text-lg">${c.name}</h3></div>
+      <p class="text-sm opacity-80">${c.definition}</p>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function filterCategories(val) { currentSearch = val; renderCategories(); }
+function filterByType(type) { currentFilter = type; document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('bg-cyan-500/30', 'text-cyan-300', 'border-cyan-500/50')); event.target.classList.add('bg-cyan-500/30', 'text-cyan-300', 'border-cyan-500/50'); renderCategories(); }
+
+function openCategory(id) {
+  const c = categories.find(x => x.id === id);
+  document.getElementById('modal-content').innerHTML = `
+    <h3 class="text-2xl font-bold gradient-text mb-4 flex items-center gap-2"><i data-lucide="${c.icon}" class="w-6 h-6 text-cyan-400"></i>${c.name}</h3>
+    <div class="space-y-5">
+      <div><h4 class="font-bold text-cyan-400 mb-2">📖 التعريف</h4><p class="opacity-80">${c.definition}</p></div>
+      <div><h4 class="font-bold text-cyan-400 mb-2">📅 الاستخدام</h4><p class="opacity-80">${c.usage}</p></div>
+      <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4"><h4 class="font-bold text-red-400 mb-2">⚠️ أخطاء شائعة</h4><ul class="space-y-1">${c.mistakes.map(m => `<li class="text-sm opacity-80">• ${m}</li>`).join('')}</ul></div>
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4"><h4 class="font-bold text-amber-400 mb-2">⚡ تحذيرات</h4><ul class="space-y-1">${c.warnings.map(w => `<li class="text-sm opacity-80">• ${w}</li>`).join('')}</ul></div>
+      <div class="bg-green-500/10 border border-green-500/30 rounded-xl p-4"><h4 class="font-bold text-green-400 mb-2">✅ نصائح</h4><ul class="space-y-1">${c.tips.map(t => `<li class="text-sm opacity-80">• ${t}</li>`).join('')}</ul></div>
+    </div>`;
+  document.getElementById('modal').classList.remove('hidden');
+  document.getElementById('modal').classList.add('flex');
+  lucide.createIcons();
+}
+
+function closeModal() { document.getElementById('modal').classList.add('hidden'); document.getElementById('modal').classList.remove('flex'); }
+
+function renderAwareness() {
+  document.getElementById('awareness-articles').innerHTML = articles.map((a, i) => `
+    <div class="feature-card rounded-2xl p-6 card-hover" style="animation: slideIn 0.5s ease-out ${i * 0.15}s both;">
+      <div class="flex items-center gap-3 mb-3"><i data-lucide="${a.icon}" class="w-6 h-6 text-cyan-400"></i><h3 class="font-bold text-lg">${a.title}</h3></div>
+      <p class="text-sm opacity-80">${a.content}</p>
+    </div>`).join('');
+  lucide.createIcons();
+}
+
+function renderQuiz() {
+  document.getElementById('quiz-score').textContent = quizScore;
+  document.getElementById('quiz-progress').textContent = `${quizIndex}/${quizQuestions.length}`;
+  const container = document.getElementById('quiz-container');
+  
+  if (quizIndex >= quizQuestions.length) {
+    const percent = Math.round((quizScore / quizQuestions.length) * 100);
+    document.getElementById('quiz-status').innerHTML = '<span>انتهيت! 🎉</span>';
+    container.innerHTML = `<div class="text-center py-8"><div class="text-6xl mb-4">🏆</div><h3 class="text-2xl font-bold gradient-text mb-2">نتيجتك: ${quizScore}/${quizQuestions.length}</h3><p class="opacity-80 mb-2">${percent}%</p><p class="text-sm opacity-70 mb-6">${percent >= 75 ? '✅ ممتاز! انت ملم بالمعلومات الطبية' : percent >= 50 ? '👍 جيد! لكن ركز على الأجزاء الضعيفة' : '📚 حاول مرة أخرى واقرأ المحتوى'}</p><button onclick="quizIndex=0;quizScore=0;renderQuiz()" class="bg-cyan-500/30 border border-cyan-500/50 text-cyan-300 px-6 py-2 rounded-xl hover:bg-cyan-500/50 transition">أعد المحاولة</button></div>`;
+    return;
+  }
+  
+  const q = quizQuestions[quizIndex];
+  document.getElementById('quiz-status').innerHTML = '<span>قيد التقدم ⏳</span>';
+  container.innerHTML = `<h3 class="text-lg font-bold mb-6">السؤال ${quizIndex + 1}/${quizQuestions.length}: ${q.q}</h3><div class="space-y-3">${q.options.map((o, i) => `<button class="quiz-option w-full text-right p-4 rounded-xl transition font-semibold" onclick="answerQuiz(${i}, ${q.correct})">${o}</button>`).join('')}</div>`;
+}
+
+function answerQuiz(selected, correct) {
+  const buttons = document.querySelectorAll('.quiz-option');
+  buttons[correct].classList.add('correct');
+  if (selected !== correct) buttons[selected].classList.add('wrong');
+  else quizScore++;
+  setTimeout(() => { quizIndex++; renderQuiz(); }, 1000);
+}
+
+function renderFAQ() {
+  document.getElementById('faq-container').innerHTML = faqs.map((f, i) => `
+    <div class="feature-card rounded-2xl overflow-hidden">
+      <button onclick="toggleFaq(${i})" class="w-full flex justify-between items-center p-5 font-bold text-right hover:bg-cyan-500/10 transition">
+        <span>${f.q}</span><i data-lucide="chevron-down" class="faq-icon-${i} transition-transform" style="transform: rotate(0deg);"></i>
+      </button>
+      <div id="faq-answer-${i}" class="hidden px-5 pb-5 border-t border-cyan-500/20 text-sm opacity-80">${f.a}</div>
+    </div>`).join('');
+  lucide.createIcons();
+}
+
+function toggleFaq(i) {
+  const el = document.getElementById(`faq-answer-${i}`);
+  el.classList.toggle('hidden');
+  document.querySelector(`.faq-icon-${i}`).style.transform = el.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+function showSection(id) {
+  ['categories','features','awareness','quiz','emergency','faq'].forEach(s => {
+    document.getElementById(`section-${s}`).classList.add('hidden');
+    document.querySelector(`[onclick="showSection('${s}')"]`).classList.remove('active');
+  });
+  document.getElementById(`section-${id}`).classList.remove('hidden');
+  document.querySelector(`[onclick="showSection('${id}')"]`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'quiz') renderQuiz();
+}
+
+renderCategories();
+renderAwareness();
+renderFAQ();
+lucide.createIcons();
+
+const defaultConfig = {
+  site_title: 'استخدم دواءك بوعي',
+  site_subtitle: 'صحتك أمانة، استخدم دواءك بوعي ومسؤولية',
+  footer_text: 'جميع الحقوق محفوظة © فريق إبداع الصحة - سفراء الصحة',
+};
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+    document.getElementById('site-subtitle').textContent = config.site_subtitle || defaultConfig.site_subtitle;
+    document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+  },
+  mapToCapabilities: () => ({ recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined }),
+  mapToEditPanelValues: (config) => new Map([
+    ['site_title', config.site_title || defaultConfig.site_title],
+    ['site_subtitle', config.site_subtitle || defaultConfig.site_subtitle],
+    ['footer_text', config.footer_text || defaultConfig.footer_text]
+  ])
+});
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f797ebb12184348',t:'MTc3ODA4NjM0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
